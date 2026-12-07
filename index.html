@@ -17,9 +17,9 @@
   --ink:#3b2f26; --paper:#f1eee8; --mute:#978b7e; --bg:#2b221c; --acc:#8f9a5b; --line:rgba(255,255,255,.14);
   --amber:#e8c06a; --blue:#8fb8b0; --green:#8f9a5b; --red:#c8473f;
   --ease:cubic-bezier(.2,.7,.2,1);
-  /* písmo: jen tyto velikosti a tloušťky 400, 600, 700 */
-  --t-cap:13px; --t-s:14px; --t-m:16px; --t-lead:clamp(17px,1.5vw,21px); --t-h3:clamp(20px,2vw,26px); --t-h2s:clamp(24px,3vw,40px);
-  --t-h2:clamp(34px,5.6vw,76px); --t-h1:clamp(44px,8.4vw,116px); --t-num:clamp(56px,7.4vw,104px);
+  /* písmo: jen tyto velikosti a tloušťky 400, 600, 700; velké velikosti se řídí šířkou i výškou okna (plná velikost od výšky asi 940 px) */
+  --t-cap:13px; --t-s:14px; --t-m:16px; --t-lead:clamp(17px,min(1.5vw,2.25vh),21px); --t-h3:clamp(20px,min(2vw,2.8vh),26px); --t-h2s:clamp(24px,min(3vw,4.3vh),40px);
+  --t-h2:clamp(34px,min(5.6vw,8.1vh),76px); --t-h1:clamp(44px,min(8.4vw,12.3vh),116px); --t-num:clamp(56px,min(7.4vw,11vh),104px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -38,7 +38,7 @@ section{position:relative}
 .light{background:var(--paper);color:var(--ink);--acc:#5f6b3a}
 .svc,.card.ask,.cesta{--acc:#8f9a5b}
 .light .lead{color:#6d5a4e}
-.pad{padding:clamp(90px,13vw,170px) 0}
+.pad{padding:clamp(90px,min(13vw,18vh),170px) 0}
 .grad{background:linear-gradient(92deg,#f1eee8 0%,#c9d29b 45%,#8f9a5b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* reveal */
@@ -345,7 +345,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cislo[aria-pressed="true"] b{color:#e2685f}
 .cislo[aria-pressed="true"] span{color:#f1eee8}
 .fakta-p{margin-top:16px;color:#a8a39b;font-size:var(--t-m);max-width:44em;min-height:3em}
-.mapa{position:relative;max-width:1500px;margin:0 auto;padding:0 14px}
+.mapa{position:relative;max-width:min(1500px,max(440px,calc((100svh - 330px)*1.7)));margin:0 auto;padding:0 14px}
 .mapa svg{display:block;width:100%;height:auto;overflow:visible}
 .mapa .rastr{fill:none;stroke:#5a4a3e;stroke-width:3.1;stroke-linecap:round}
 .mapa .dots{filter:drop-shadow(0 0 5px rgba(200,71,63,.55))}
@@ -1093,7 +1093,9 @@ addEventListener('scroll',dockUpd,{passive:true}); dockUpd();
   function resize(){
     const dpr=Math.min(devicePixelRatio||1,2), r=cv.getBoundingClientRect();
     w=r.width; h=r.height; cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
-    const s=clamp(Math.min(w/1000,h/760),.5,1.35), gy=h-Math.max(40,h*.075), cx=w/2;
+    const gy=h-Math.max(40,h*.075), cx=w/2, cta=hero.querySelector('.cta'), cb=cta.parentElement.offsetTop+cta.offsetTop+cta.offsetHeight;
+    // dům se zmenší tak, aby mezi tlačítky a hrotem jímací tyče zůstala mezera aspoň 36 px (výška domu s tyčí je 180·s)
+    const s=Math.min(clamp(Math.min(w/1000,h/760),.5,1.35), Math.max(.28,(gy-cb-36)/180));
     const bw=300*s,bh=122*s,aw=140*s,ah=74*s, x0=cx-(bw+aw)/2, x1=x0+bw, x2=x1+aw, ry=gy-bh, ay=gy-ah, rodX=x0+bw*.3, tipY=ry-58*s, e=18*s;
     g={s,gy,x0,x1,x2,ry,ay,rodX,tip:[rodX,tipY],e,
        paths:[[[rodX,tipY],[rodX,ry],[x0,ry],[x0,gy],[x0,gy+e]],[[rodX,tipY],[rodX,ry],[x1,ry],[x1,ay],[x2,ay],[x2,gy],[x2,gy+e]]]};
