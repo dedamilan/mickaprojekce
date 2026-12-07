@@ -208,9 +208,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .who li{list-style:none;border-top:1px solid rgba(0,0,0,.16);padding-top:26px}
 .who p{color:#6d5a4e;font-size:var(--t-m);margin-top:10px}
 .partners{margin-top:clamp(56px,7vw,96px);text-align:center}
-.marks{display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(28px,5vw,72px);margin-top:26px}
-.marks a{font-size:var(--t-h2s);font-weight:700;letter-spacing:-.02em;color:#a8a39b;text-decoration:none;transition:color .35s}
-.marks a:hover,.marks a:focus-visible{color:var(--ink)}
+.marks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px clamp(32px,6vw,84px);margin-top:28px}
+.marks a{display:block;opacity:.5;transition:opacity .35s}
+.marks a:hover,.marks a:focus-visible{opacity:1}
+.marks img{display:block;width:auto;height:var(--h,30px)}
+@media (max-width:600px){ .marks{gap:20px 28px} .marks img{height:calc(var(--h,30px)*.8)} }
 .cesta{background:#3b2f26;color:#f1eee8;border-radius:30px;padding:40px;margin-top:clamp(44px,6vw,80px)}
 .cesta .proc{margin-top:30px}
 .cesta .proc li{border-color:rgba(255,255,255,.14)}
@@ -839,7 +841,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
     <div class="partners" data-r>
       <p class="eyebrow">Pravidelně projektuji pro</p>
-      <div class="marks"><a href="https://www.kipbrno.cz/" target="_blank" rel="noopener">KIP Brno</a><a href="https://www.wattee.cz/" target="_blank" rel="noopener">Wattee</a><a href="https://greenforce.cz/" target="_blank" rel="noopener">Green Force</a></div>
+      <div class="marks"><a href="https://www.kipbrno.cz/" target="_blank" rel="noopener"><img src="img/logo-kip.svg" alt="KIP Brno" width="396" height="344" style="--h:60px"></a><a href="https://www.wattee.cz/" target="_blank" rel="noopener"><img src="img/logo-wattee.png" alt="Wattee" width="392" height="96" style="--h:32px"></a><a href="https://greenforce.cz/" target="_blank" rel="noopener"><img src="img/logo-greenforce.png" alt="Green Force" width="178" height="70" style="--h:42px"></a></div>
     </div>
   </div>
 </section>
@@ -937,7 +939,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <span class="msg" role="status"></span>
       </div>
     </form>
-    <p class="or" data-r>E-mail: <a href="mailto:micka.projekce@gmail.com">micka.projekce@gmail.com</a> &nbsp;·&nbsp; Telefon sdělím na vyžádání e-mailem</p>
+    <p class="or" data-r>Napište na <a href="mailto:micka.projekce@gmail.com">micka.projekce@gmail.com</a>, nebo vyplňte formulář a&nbsp;zavolám vám.</p>
   </div>
 </section>
 
