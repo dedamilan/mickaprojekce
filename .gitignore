@@ -1,0 +1,6 @@
+# Do repozitáře smí jen to, co je vidět na webu.
+/*
+!/.gitignore
+!/index.html
+!/img/
+!/CNAME
