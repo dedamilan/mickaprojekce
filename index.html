@@ -151,9 +151,13 @@ html:not(.js) .more{display:none}
 .step .num{font-size:var(--t-s);letter-spacing:0;font-weight:700;color:var(--c)}
 .step h2{font-size:var(--t-h2s);margin:10px 0 12px}
 .step p:not(.num){color:#a8a39b;font-size:var(--t-lead);max-width:36em;margin:0 auto}
-.story-dots{display:flex;gap:8px;justify-content:center}
-.story-dots i{width:28px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);transition:background .4s}
+/* postup je svislý u pravého okraje (stejný směr jako posouvání), pod popiskem je nápověda k posouvání */
+.story-dots{position:absolute;right:clamp(5px,1.8vw,30px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+.story-dots i{width:3px;height:26px;border-radius:3px;background:rgba(255,255,255,.18);transition:background .4s}
 .story-dots i.on{background:#f1eee8}
+.story-hint{display:flex;align-items:center;justify-content:center;gap:9px;color:#c4bfb6}
+.story-hint svg{width:13px;height:13px;max-height:none;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 
 /* sphere */
 .sphere{background:linear-gradient(var(--bg),#221a15 40%,var(--bg))}
@@ -365,7 +369,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mapa .tip b{display:block;font-weight:700}
 #reference{padding-bottom:clamp(50px,7vw,100px)}
 @media (max-width:900px){ .mapa{padding:0 6px;margin-top:0} .cisla{display:grid;grid-template-columns:1fr 1fr;gap:0 18px} .cislo{margin:0;padding:12px 0;border-right:0;border-bottom:1px solid rgba(255,255,255,.14)} .cislo:nth-last-child(-n+1){border-bottom:0} .fakta-p{min-height:4.5em} }
-@media (prefers-reduced-motion:reduce){ .mapa .dot{transition:none;transform:none} }
+@media (prefers-reduced-motion:reduce){ .mapa .dot{transition:none;transform:none} .story-hint svg{animation:none} }
 .out,.svc-c,.case{min-width:0}
 </style>
 </head>
@@ -513,6 +517,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <text class="pop" x="474" y="434" text-anchor="end">datové zásuvky</text>
       </g>    </svg>
 
+    <p class="eyebrow story-hint" aria-hidden="true">Posouvejte dolů<svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></p>
     <div class="story-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="steps">
       <div class="step" style="--c:#ffffff">
