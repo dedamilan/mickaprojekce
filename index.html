@@ -929,7 +929,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </label>
       <label class="full">Název akce<input name="akce" type="text" autocomplete="off" placeholder="např. Novostavba RD, obec"></label>
       <label>Vaše jméno<input name="jmeno" type="text" autocomplete="name"></label>
-      <label>Váš e-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label>
+      <label>Váš telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label>
       <label class="full">Co potřebujete<textarea name="popis" placeholder="Stručně popište stavbu a co má projekt obsahovat."></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <div class="send">
@@ -1062,18 +1062,18 @@ const form=document.getElementById('poptavka');
 if(form) form.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=new FormData(form), msg=form.querySelector('.msg'), btn=form.querySelector('button');
-  const mail=(f.get('email')||'').trim(), popis=(f.get('popis')||'').trim();
-  if(!/^\S+@\S+\.\S+$/.test(mail)){ msg.textContent='Doplňte prosím svůj e-mail, ať vám mohu odpovědět.'; form.email.focus(); return; }
+  const tel=(f.get('telefon')||'').trim(), popis=(f.get('popis')||'').trim();
+  if(tel.replace(/\D/g,'').length<9){ msg.textContent='Doplňte prosím telefon, ať vám mohu zavolat.'; form.telefon.focus(); return; }
   if(!popis){ msg.textContent='Napište prosím stručně, co potřebujete.'; form.popis.focus(); return; }
   if(f.get('botcheck')) return;
   btn.disabled=true; msg.textContent='Odesílám…';
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({access_key:W3F,subject:'Poptávka projektu – '+f.get('typ'),from_name:'Web elektroprojekce',
-        name:f.get('jmeno'),email:mail,'Typ projektu':f.get('typ'),'Stupeň dokumentace':f.get('stupen'),'Název akce':f.get('akce'),'Co potřebuje':popis})});
+        name:f.get('jmeno'),'Telefon':tel,'Typ projektu':f.get('typ'),'Stupeň dokumentace':f.get('stupen'),'Název akce':f.get('akce'),'Co potřebuje':popis})});
     const d=await r.json();
     if(!d.success) throw 0;
-    form.reset(); msg.textContent='Odesláno. Ozvu se vám e-mailem.';
+    form.reset(); msg.textContent='Odesláno. Zavolám vám.';
   }catch(_){ msg.textContent='Odeslání se nepodařilo. Napište prosím na micka.projekce@gmail.com.'; }
   btn.disabled=false;
 });
