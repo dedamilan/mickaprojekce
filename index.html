@@ -6,6 +6,10 @@
 <title>Projekty elektroinstalací, FVE a hromosvodů | Ing. Marek Mička</title>
 <meta name="description" content="Projekt elektroinstalace rodinného domu od přípojky po hromosvod. Fotovoltaika, rozváděče, dobíjecí stanice, ochrana před bleskem na 3D modelu. Ing. Marek Mička, Praha 7, na dálku po celé ČR.">
 <meta name="theme-color" content="#2b221c">
+<link rel="canonical" href="https://mickaprojekce.cz/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mickaprojekce.cz/">
+<meta property="og:title" content="Projekty elektroinstalací, FVE a hromosvodů | Ing. Marek Mička">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235f6b3a'/%3E%3Cpath d='M18 4 8 17.5h6L12.5 28 24 13.5h-6.4z' fill='%23f1eee8'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -281,6 +285,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--acc);background:rgba(255,255,255,.1)}
 .form .send{grid-column:1/-1;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .form button.pill{border:0;font:inherit;font-size:var(--t-m);font-weight:600;cursor:pointer}
+.form button.pill:disabled{opacity:.6;cursor:default;transform:none}
 .msg{font-size:var(--t-s);color:var(--acc)}
 .or{margin-top:34px;color:var(--mute);font-size:var(--t-m)}
 .or a{color:#f1eee8;font-weight:600;border-bottom:1px solid rgba(255,255,255,.3)}
@@ -922,11 +927,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <option>Nevím, poraďte</option><option>DSP – pro stavební povolení</option><option>DPS – pro provádění stavby</option><option>DSPS – skutečné provedení</option>
         </select>
       </label>
-      <label>Název akce<input name="akce" type="text" autocomplete="off" placeholder="např. Novostavba RD, obec"></label>
+      <label class="full">Název akce<input name="akce" type="text" autocomplete="off" placeholder="např. Novostavba RD, obec"></label>
       <label>Vaše jméno<input name="jmeno" type="text" autocomplete="name"></label>
+      <label>Váš e-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label>
       <label class="full">Co potřebujete<textarea name="popis" placeholder="Stručně popište stavbu a co má projekt obsahovat."></textarea></label>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <div class="send">
-        <button class="pill" type="submit">Připravit poptávku</button>
+        <button class="pill" type="submit">Odeslat poptávku</button>
         <span class="msg" role="status"></span>
       </div>
     </form>
@@ -1049,16 +1056,26 @@ document.querySelectorAll('[data-to]').forEach(el=>cio.observe(el));
   draw(); addEventListener('resize',draw);
 })();
 
-/* ---------- poptávka: připraví e-mail ---------- */
-const EMAIL='micka.projekce@gmail.com';   // e-mail příjemce poptávek
+/* ---------- poptávka: odešle se přes Web3Forms na e-mail projektanta ---------- */
+const W3F='c6ffb9e6-7877-4901-8621-697ab32df61c';   // veřejný přístupový klíč Web3Forms (není to heslo)
 const form=document.getElementById('poptavka');
-if(form) form.addEventListener('submit',e=>{
+if(form) form.addEventListener('submit',async e=>{
   e.preventDefault();
-  const f=new FormData(form), msg=form.querySelector('.msg');
-  if(!EMAIL){ msg.textContent='Chybí e-mail příjemce – doplnit.'; return; }
-  const body='Typ projektu: '+f.get('typ')+'\nStupeň: '+f.get('stupen')+'\nNázev akce: '+f.get('akce')+'\n\n'+f.get('popis')+'\n\n'+f.get('jmeno');
-  location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Poptávka projektu – '+f.get('typ'))+'&body='+encodeURIComponent(body);
-  msg.textContent='Otevírám e-mail s poptávkou.';
+  const f=new FormData(form), msg=form.querySelector('.msg'), btn=form.querySelector('button');
+  const mail=(f.get('email')||'').trim(), popis=(f.get('popis')||'').trim();
+  if(!/^\S+@\S+\.\S+$/.test(mail)){ msg.textContent='Doplňte prosím svůj e-mail, ať vám mohu odpovědět.'; form.email.focus(); return; }
+  if(!popis){ msg.textContent='Napište prosím stručně, co potřebujete.'; form.popis.focus(); return; }
+  if(f.get('botcheck')) return;
+  btn.disabled=true; msg.textContent='Odesílám…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:W3F,subject:'Poptávka projektu – '+f.get('typ'),from_name:'Web elektroprojekce',
+        name:f.get('jmeno'),email:mail,'Typ projektu':f.get('typ'),'Stupeň dokumentace':f.get('stupen'),'Název akce':f.get('akce'),'Co potřebuje':popis})});
+    const d=await r.json();
+    if(!d.success) throw 0;
+    form.reset(); msg.textContent='Odesláno. Ozvu se vám e-mailem.';
+  }catch(_){ msg.textContent='Odeslání se nepodařilo. Napište prosím na micka.projekce@gmail.com.'; }
+  btn.disabled=false;
 });
 
 /* ---------- spodní lišta na telefonu ---------- */
