@@ -229,8 +229,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cesta .proc li::before{background:linear-gradient(180deg,#f1eee8,#8f9a5b);-webkit-background-clip:text;background-clip:text}
 .cesta .proc h3{font-size:var(--t-h3)}
 .cesta .proc p{color:#b9ab9c}
-.stupne{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:var(--t-s);color:#b9ab9c}
+.stupne{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:var(--t-s);color:#b9ab9c}
 .stupne b{color:var(--acc);font-weight:700;margin-right:10px}
+.stupne span:nth-child(2){text-align:center} .stupne span:nth-child(3){text-align:right}
+@media (max-width:700px){ .stupne{grid-template-columns:1fr} .stupne span:nth-child(n){text-align:left} }
 
 /* zakázky: čísla a rozklikávací kategorie */
 .onblack{background:var(--bg)}
@@ -842,10 +844,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="eyebrow">Postup</p>
       <h3 style="margin-top:12px">Čtyři kroky. Celé na dálku.</h3>
       <ul class="proc">
-        <li><h3>Podklady</h3><p>Pošlete, co máte. Řeknu vám, co doplnit a&nbsp;vyfotit.</p></li>
-        <li><h3>Návrh</h3><p>Koncepce napájení, bilance příkonu, dimenzování.</p></li>
-        <li><h3>Dokumentace</h3><p>Technická zpráva a&nbsp;výkresy ve stupni, který potřebujete.</p></li>
-        <li><h3>Odevzdání</h3><p>PDF a&nbsp;DWG. Připomínky zapracuji.</p></li>
+        <li><h3>Podklady</h3><p>Pošlete, co máte. Podívám se na ně a&nbsp;řeknu, co doplnit a&nbsp;vyfotit.</p></li>
+        <li><h3>Návrh</h3><p>Z&nbsp;podkladů připravím návrh celého řešení.</p></li>
+        <li><h3>Kontrola</h3><p>Návrh si projdete, jestli je podle vašich představ. Dokumentace je srozumitelná i&nbsp;pro laika. Připomínky zapracuji a&nbsp;pošlu znovu.</p></li>
+        <li><h3>Odevzdání</h3><p>Když je všechno v&nbsp;pořádku, odevzdám PDF a&nbsp;DWG. Když ne, domluvíme se, co ještě upravit.</p></li>
       </ul>
       <p class="stupne"><span><b>DSP</b>pro stavební povolení</span><span><b>DPS</b>pro provádění stavby</span><span><b>DSPS</b>skutečné provedení</span></p>
     </div>
