@@ -955,7 +955,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <span class="msg" role="status"></span>
       </div>
     </form>
-    <p class="or" data-r>Napište na <a href="mailto:micka.projekce@gmail.com">micka.projekce@gmail.com</a>, nebo vyplňte formulář a&nbsp;zavolám vám.</p>
+    <p class="or" data-r>Napište na <a href="mailto:micka.projekce@gmail.com">micka.projekce@gmail.com</a>, nebo vyplňte formulář a&nbsp;zavolám vám. Při odeslání formuláře se kvůli ochraně proti zneužití ukládá IP adresa odesílatele.</p>
   </div>
 </section>
 
@@ -1098,10 +1098,15 @@ if(form) form.addEventListener('submit',async e=>{
   if(!popis){ msg.textContent='Napište prosím stručně, co potřebujete.'; form.popis.focus(); return; }
   if(f.get('botcheck')) return;
   btn.disabled=true; msg.textContent='Odesílám…';
+  /* IP adresa odesílatele s přibližným místem a poskytovatelem kvůli ochraně proti zneužití formuláře; když je nejde zjistit, odešle se poptávka i tak */
+  let ip='nezjištěno', kde='nezjištěno', isp='nezjištěno';
+  const zjisti=async u=>{ const c=new AbortController(); setTimeout(()=>c.abort(),3000); return (await fetch(u,{signal:c.signal})).json(); };
+  try{ const g=await zjisti('https://ipapi.co/json/'); if(g.ip){ ip=g.ip; kde=[g.city,g.region,g.country_name].filter(Boolean).join(', ')||kde; isp=g.org||isp; } }catch(_){}
+  if(ip==='nezjištěno') try{ ip=(await zjisti('https://api.ipify.org?format=json')).ip||ip; }catch(_){}
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({access_key:W3F,subject:'Poptávka projektu – '+f.get('typ'),from_name:'Web elektroprojekce',
-        name:f.get('jmeno'),'Telefon':tel,'Typ projektu':f.get('typ'),'Stupeň dokumentace':f.get('stupen'),'Název akce':f.get('akce'),'Co potřebuje':popis})});
+        name:f.get('jmeno'),'Telefon':tel,'Typ projektu':f.get('typ'),'Stupeň dokumentace':f.get('stupen'),'Název akce':f.get('akce'),'Co potřebuje':popis,'IP adresa':ip,'Místo (přibližně)':kde,'Poskytovatel internetu':isp})});
     const d=await r.json();
     if(!d.success) throw 0;
     form.reset(); msg.textContent='Odesláno. Zavolám vám.';
